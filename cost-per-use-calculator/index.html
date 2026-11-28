@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cost Per Use Calculator — Is It Actually Cheap?</title><meta name="description" content="Divide the price by how often you'll realistically use it. A 200 € jacket worn 100 times costs 2 € per wear; a 20 € shirt worn twice costs 10 €. This ">
+<link rel="stylesheet" href="/pennytools/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is cost per use better than comparing prices?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, because it accounts for frequency. A cheap item used twice loses to an expensive item used daily, every time."}}, {"@type": "Question", "name": "What about things I use once a year?", "acceptedAnswer": {"@type": "Answer", "text": "Then even a low price gets divided into a high per-use cost. Seasonal items should be bought cheap or borrowed."}}, {"@type": "Question", "name": "Do rich people really shop this way?", "acceptedAnswer": {"@type": "Answer", "text": "The habit is documented in most personal-finance literature: assets and tools get judged by cost per use, impulse buys get judged by the 30-day rule."}}]}</script></head><body><main>
+<div class="nav"><a href="/pennytools/">← pennytools</a>
+<a href="/pennytools/cost-per-use-calculator/">Cost Per Use Calculator</a>
+<a href="/pennytools/50-30-20-rule-calculator/">50/30/20 Budget Calculator</a>
+<a href="/pennytools/compound-interest-inflation-calculator/">Compound Interest Calculator</a>
+<a href="/pennytools/emergency-fund-calculator/">Emergency Fund Calculator</a>
+<a href="/pennytools/subscription-audit-calculator/">Subscription Audit</a></div>
+<h1>Cost Per Use Calculator — Is It Actually Cheap?</h1><p>Divide the price by how often you'll realistically use it. A 200 € jacket worn 100 times costs 2 € per wear; a 20 € shirt worn twice costs 10 €. This flips the 'expensive vs cheap' intuition — and it's how people who build wealth actually shop.</p>
+<div class="card"><form id="f" onsubmit="return false"><label>Total price (€)</label><input id="price" type="number" value="200" inputmode="decimal"><label>Expected number of uses</label><input id="uses" type="number" value="100" inputmode="decimal"></form>
+<div class="result" id="out">—</div></div>
+<h2>The rule of thumb</h2><p>Under <b>1 € per use</b>: almost always worth it. 1–5 €: fine for things you use weekly. Over <b>10 € per use</b>: you're buying a feeling, not a product — unless it earns you money or serious time.</p><h2>Where people get it wrong</h2><p>Discount items nobody uses are the most expensive things in the house. Cost per use is the only honest price metric, because it's the only one that includes time.</p>
+<h2>FAQ</h2><details><summary>Is cost per use better than comparing prices?</summary><p>Yes, because it accounts for frequency. A cheap item used twice loses to an expensive item used daily, every time.</p></details><details><summary>What about things I use once a year?</summary><p>Then even a low price gets divided into a high per-use cost. Seasonal items should be bought cheap or borrowed.</p></details><details><summary>Do rich people really shop this way?</summary><p>The habit is documented in most personal-finance literature: assets and tools get judged by cost per use, impulse buys get judged by the 30-day rule.</p></details>
+<footer>pennytools — free, no signup, no cookie banner. Numbers are estimates, not
+financial advice. <a href="/pennytools/">all tools</a></footer>
+</main><script>
+var F=[["Total price (\u20ac)", "price", "number", "200"], ["Expected number of uses", "uses", "number", "100"]],FORMULA="price/uses",RSTR=null,ASTR=null;
+var f=function(n){return new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);};
+function calc(){try{var i={};F.forEach(function(x){i[x[1]]=parseFloat(document.getElementById(x[1]).value)||0;});
+var out=document.getElementById('out');
+if(RSTR){eval("("+RSTR+")")(i,f,out);}
+else{var v=new Function(F.map(function(x){return x[1];}).join(','),'return ('+FORMULA+');').apply(null,F.map(function(x){return i[x[1]];}));
+out.textContent=f(v)+' € per use';
+var x=document.getElementById('x');if(x&&ASTR)eval("("+ASTR+")")(v,f,x);}}catch(e){}}
+document.getElementById('f').addEventListener('input',calc);calc();
+</script></body></html>

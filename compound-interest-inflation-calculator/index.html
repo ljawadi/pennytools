@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compound Interest Calculator (Inflation-Adjusted)</title><meta name="description" content="Most compound calculators lie by ignoring inflation. This one shows your final balance AND what it's really worth in today's money — the number that d">
+<link rel="stylesheet" href="/pennytools/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What return should I assume?", "acceptedAnswer": {"@type": "Answer", "text": "Global stock ETFs returned ~7–9 % nominal in EUR terms historically; 7 % nominal / 4.5 % real is the honest planning number, not the 12 % from ads."}}, {"@type": "Question", "name": "Why does my bank calculator show a higher number?", "acceptedAnswer": {"@type": "Answer", "text": "It ignores inflation and usually taxes. Real, after-tax is always lower."}}, {"@type": "Question", "name": "Is 100 € a month even worth it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: 100 €/month at 7 % for 30 years is ~121,000 €. The first euro invested is worth more than the last one you'll ever find."}}]}</script></head><body><main>
+<div class="nav"><a href="/pennytools/">← pennytools</a>
+<a href="/pennytools/cost-per-use-calculator/">Cost Per Use Calculator</a>
+<a href="/pennytools/50-30-20-rule-calculator/">50/30/20 Budget Calculator</a>
+<a href="/pennytools/compound-interest-inflation-calculator/">Compound Interest Calculator</a>
+<a href="/pennytools/emergency-fund-calculator/">Emergency Fund Calculator</a>
+<a href="/pennytools/subscription-audit-calculator/">Subscription Audit</a></div>
+<h1>Compound Interest Calculator (Inflation-Adjusted)</h1><p>Most compound calculators lie by ignoring inflation. This one shows your final balance AND what it's really worth in today's money — the number that decides whether you actually got richer.</p>
+<div class="card"><form id="f" onsubmit="return false"><label>Initial amount (€)</label><input id="p" type="number" value="1000" inputmode="decimal"><label>Monthly contribution (€)</label><input id="m" type="number" value="100" inputmode="decimal"><label>Years</label><input id="y" type="number" value="20" inputmode="decimal"><label>Annual return (%)</label><input id="r" type="number" value="7" inputmode="decimal"><label>Inflation (%)</label><input id="inf" type="number" value="2.5" inputmode="decimal"></form>
+<div class="result" id="out">—</div></div>
+<h2>Why the second number is the only one that counts</h2><p>7 % return with 2.5 % inflation is a 4.5 % real return. Over 20 years that's the difference between 'comfortable' and 'still working at 70'. Cash under a mattress has a guaranteed negative real return.</p><h2>The three dials</h2><p>Time beats rate beats amount. Starting 10 years earlier at the same contribution roughly doubles the outcome; that's why 'start now with little' beats 'start later with more' in every run of this calculator.</p>
+<h2>FAQ</h2><details><summary>What return should I assume?</summary><p>Global stock ETFs returned ~7–9 % nominal in EUR terms historically; 7 % nominal / 4.5 % real is the honest planning number, not the 12 % from ads.</p></details><details><summary>Why does my bank calculator show a higher number?</summary><p>It ignores inflation and usually taxes. Real, after-tax is always lower.</p></details><details><summary>Is 100 € a month even worth it?</summary><p>Yes: 100 €/month at 7 % for 30 years is ~121,000 €. The first euro invested is worth more than the last one you'll ever find.</p></details>
+<footer>pennytools — free, no signup, no cookie banner. Numbers are estimates, not
+financial advice. <a href="/pennytools/">all tools</a></footer>
+</main><script>
+var F=[["Initial amount (\u20ac)", "p", "number", "1000"], ["Monthly contribution (\u20ac)", "m", "number", "100"], ["Years", "y", "number", "20"], ["Annual return (%)", "r", "number", "7"], ["Inflation (%)", "inf", "number", "2.5"]],FORMULA=null,RSTR="function(i,f,out){var bal=i.p,real=i.p,g=i.r/100/12,gr=(i.r-i.inf)/100/12;\nfor(var mo=0;mo<i.y*12;mo++){bal=(bal+i.m)*(1+g);real=(real+i.m)*(1+gr);}\nout.innerHTML='<div class=\"result\">'+f(bal)+'</div>'\n+'<div class=\"sub\">nominal after '+i.y+' years</div>'\n+'<div class=\"result\" style=\"color:#d29922\">'+f(real)+'</div>'\n+'<div class=\"sub\">real value in today\\'s money (after '+i.inf+' % inflation)</div>';}",ASTR=null;
+var f=function(n){return new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);};
+function calc(){try{var i={};F.forEach(function(x){i[x[1]]=parseFloat(document.getElementById(x[1]).value)||0;});
+var out=document.getElementById('out');
+if(RSTR){eval("("+RSTR+")")(i,f,out);}
+else{var v=new Function(F.map(function(x){return x[1];}).join(','),'return ('+FORMULA+');').apply(null,F.map(function(x){return i[x[1]];}));
+out.textContent=f(v)+' ';
+var x=document.getElementById('x');if(x&&ASTR)eval("("+ASTR+")")(v,f,x);}}catch(e){}}
+document.getElementById('f').addEventListener('input',calc);calc();
+</script></body></html>

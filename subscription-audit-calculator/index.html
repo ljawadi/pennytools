@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Subscription Audit — What Your Streaming & App Stack Really Costs</title><meta name="description" content="Add up every recurring payment. The yearly number usually hurts; the 10-year number usually changes behaviour. Most households find 20–40 € per month ">
+<link rel="stylesheet" href="/pennytools/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many subscriptions is too many?", "acceptedAnswer": {"@type": "Answer", "text": "The number isn't the problem — unused ones are. Anything you didn't use in 30 days is a candidate."}}, {"@type": "Question", "name": "Do annual plans save money?", "acceptedAnswer": {"@type": "Answer", "text": "Only for services you'll provably keep for a year. Annual discounts on services you'd cancel in month 3 are a loss."}}, {"@type": "Question", "name": "What about free trials?", "acceptedAnswer": {"@type": "Answer", "text": "Cancel the trial the day you start it. You keep the access, lose the surprise charge."}}]}</script></head><body><main>
+<div class="nav"><a href="/pennytools/">← pennytools</a>
+<a href="/pennytools/cost-per-use-calculator/">Cost Per Use Calculator</a>
+<a href="/pennytools/50-30-20-rule-calculator/">50/30/20 Budget Calculator</a>
+<a href="/pennytools/compound-interest-inflation-calculator/">Compound Interest Calculator</a>
+<a href="/pennytools/emergency-fund-calculator/">Emergency Fund Calculator</a>
+<a href="/pennytools/subscription-audit-calculator/">Subscription Audit</a></div>
+<h1>Subscription Audit — What Your Streaming & App Stack Really Costs</h1><p>Add up every recurring payment. The yearly number usually hurts; the 10-year number usually changes behaviour. Most households find 20–40 € per month in subscriptions they forgot existed.</p>
+<div class="card"><form id="f" onsubmit="return false"><label>Streaming (€/month)</label><input id="a" type="number" value="25" inputmode="decimal"><label>Apps & cloud (€/month)</label><input id="b" type="number" value="12" inputmode="decimal"><label>Gym & memberships (€/month)</label><input id="c" type="number" value="40" inputmode="decimal"><label>Other recurring (€/month)</label><input id="d" type="number" value="15" inputmode="decimal"></form>
+<div class="result" id="out">—</div><div class='sub' id='x'></div></div>
+<h2>The cancel-and-rebuy trick</h2><p>Streaming libraries rotate anyway. Subscribe for the month you actually watch something, cancel, repeat. On four services this routinely halves the bill with zero perceived loss.</p><h2>Check the bank statement, not your memory</h2><p>People consistently underestimate recurring costs by 30 %+ (documented in consumer studies). Filter your statement for 'Abo', 'subscription', 'recurring' once a year.</p>
+<h2>FAQ</h2><details><summary>How many subscriptions is too many?</summary><p>The number isn't the problem — unused ones are. Anything you didn't use in 30 days is a candidate.</p></details><details><summary>Do annual plans save money?</summary><p>Only for services you'll provably keep for a year. Annual discounts on services you'd cancel in month 3 are a loss.</p></details><details><summary>What about free trials?</summary><p>Cancel the trial the day you start it. You keep the access, lose the surprise charge.</p></details>
+<footer>pennytools — free, no signup, no cookie banner. Numbers are estimates, not
+financial advice. <a href="/pennytools/">all tools</a></footer>
+</main><script>
+var F=[["Streaming (\u20ac/month)", "a", "number", "25"], ["Apps & cloud (\u20ac/month)", "b", "number", "12"], ["Gym & memberships (\u20ac/month)", "c", "number", "40"], ["Other recurring (\u20ac/month)", "d", "number", "15"]],FORMULA="a+b+c+d",RSTR=null,ASTR="function(v,f,x){x.textContent='= '+f(v*12)+' per year = '+f(v*120)+' over 10 years. Used less than once a week? Cancel and re-subscribe when you actually miss it.';}";
+var f=function(n){return new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);};
+function calc(){try{var i={};F.forEach(function(x){i[x[1]]=parseFloat(document.getElementById(x[1]).value)||0;});
+var out=document.getElementById('out');
+if(RSTR){eval("("+RSTR+")")(i,f,out);}
+else{var v=new Function(F.map(function(x){return x[1];}).join(','),'return ('+FORMULA+');').apply(null,F.map(function(x){return i[x[1]];}));
+out.textContent=f(v)+' € per month';
+var x=document.getElementById('x');if(x&&ASTR)eval("("+ASTR+")")(v,f,x);}}catch(e){}}
+document.getElementById('f').addEventListener('input',calc);calc();
+</script></body></html>

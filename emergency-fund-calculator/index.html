@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emergency Fund Calculator — How Much Do You Actually Need?</title><meta name="description" content="The '3–6 months of expenses' advice is vague. This calculator turns it into one number based on your real expenses, your job security and your fixed c">
+<link rel="stylesheet" href="/pennytools/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is 3 months enough?", "acceptedAnswer": {"@type": "Answer", "text": "For a stable job with low fixed costs, often yes. For one income + rent + car payments, plan 6."}}, {"@type": "Question", "name": "Should the fund be invested?", "acceptedAnswer": {"@type": "Answer", "text": "No — its job is availability, not return. Everything beyond 6 months of expenses should work in ETFs instead."}}, {"@type": "Question", "name": "What counts as an emergency?", "acceptedAnswer": {"@type": "Answer", "text": "Unexpected, unavoidable, urgent. Holidays and sales are not. If you can plan it, it belongs in the budget, not the fund."}}]}</script></head><body><main>
+<div class="nav"><a href="/pennytools/">← pennytools</a>
+<a href="/pennytools/cost-per-use-calculator/">Cost Per Use Calculator</a>
+<a href="/pennytools/50-30-20-rule-calculator/">50/30/20 Budget Calculator</a>
+<a href="/pennytools/compound-interest-inflation-calculator/">Compound Interest Calculator</a>
+<a href="/pennytools/emergency-fund-calculator/">Emergency Fund Calculator</a>
+<a href="/pennytools/subscription-audit-calculator/">Subscription Audit</a></div>
+<h1>Emergency Fund Calculator — How Much Do You Actually Need?</h1><p>The '3–6 months of expenses' advice is vague. This calculator turns it into one number based on your real expenses, your job security and your fixed commitments — plus how many months it takes you to build it.</p>
+<div class="card"><form id="f" onsubmit="return false"><label>Monthly essential expenses (€)</label><input id="exp" type="number" value="1800" inputmode="decimal"><label>Job security: months to re-employ (1–12)</label><input id="risk" type="number" value="3" inputmode="decimal"><label>You can save per month (€)</label><input id="save" type="number" value="300" inputmode="decimal"></form>
+<div class="result" id="out">—</div></div>
+<h2>Why '3–6 months' is a range, not an answer</h2><p>The right number is your re-employment time plus a shock buffer. Freelancers and single-income households sit at the top of the range; dual-income, tenured, low-fixed-cost people at the bottom. Above 6 months, investing usually beats saving (inflation eats idle cash).</p><h2>Where to keep it</h2><p>Instant-access savings account or money-market fund. It must be boring. An emergency fund that earns 4 % but can't be touched in a crash is not an emergency fund.</p>
+<h2>FAQ</h2><details><summary>Is 3 months enough?</summary><p>For a stable job with low fixed costs, often yes. For one income + rent + car payments, plan 6.</p></details><details><summary>Should the fund be invested?</summary><p>No — its job is availability, not return. Everything beyond 6 months of expenses should work in ETFs instead.</p></details><details><summary>What counts as an emergency?</summary><p>Unexpected, unavoidable, urgent. Holidays and sales are not. If you can plan it, it belongs in the budget, not the fund.</p></details>
+<footer>pennytools — free, no signup, no cookie banner. Numbers are estimates, not
+financial advice. <a href="/pennytools/">all tools</a></footer>
+</main><script>
+var F=[["Monthly essential expenses (\u20ac)", "exp", "number", "1800"], ["Job security: months to re-employ (1\u201312)", "risk", "number", "3"], ["You can save per month (\u20ac)", "save", "number", "300"]],FORMULA=null,RSTR="function(i,f,out){var months=Math.min(12,Math.max(3,i.risk+2));var target=i.exp*months;\nvar t=i.save>0?target/i.save:999;\nout.innerHTML='<div class=\"result\">'+f(target)+'</div>'\n+'<div class=\"sub\">target = '+months+' months of expenses (risk + 2 buffer)</div>'\n+'<div class=\"sub\">at '+f(i.save)+'/month you build it in <b>'+(t>900?'\u2014':t.toFixed(1)+' months')+'</b></div>';}",ASTR=null;
+var f=function(n){return new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);};
+function calc(){try{var i={};F.forEach(function(x){i[x[1]]=parseFloat(document.getElementById(x[1]).value)||0;});
+var out=document.getElementById('out');
+if(RSTR){eval("("+RSTR+")")(i,f,out);}
+else{var v=new Function(F.map(function(x){return x[1];}).join(','),'return ('+FORMULA+');').apply(null,F.map(function(x){return i[x[1]];}));
+out.textContent=f(v)+' ';
+var x=document.getElementById('x');if(x&&ASTR)eval("("+ASTR+")")(v,f,x);}}catch(e){}}
+document.getElementById('f').addEventListener('input',calc);calc();
+</script></body></html>

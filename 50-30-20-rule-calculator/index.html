@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>50/30/20 Budget Calculator (Instant Split)</title><meta name="description" content="Enter your after-tax monthly income and get the classic budget split: 50 % needs, 30 % wants, 20 % savings & debt. Includes your weekly 'guilt-free' a">
+<link rel="stylesheet" href="/pennytools/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is 50/30/20 realistic on a low income?", "acceptedAnswer": {"@type": "Answer", "text": "Needs often exceed 50 % at low incomes — that's structural, not a discipline problem. Use 60/20/20 and raise the frame when income rises, not your lifestyle."}}, {"@type": "Question", "name": "Does the 20 % include retirement contributions?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — money that goes to pension/401k/RIESTER automatically counts toward the 20 %. Check your payslip before you double-count."}}, {"@type": "Question", "name": "How fast will I see results?", "acceptedAnswer": {"@type": "Answer", "text": "At 20 % savings rate you save roughly 2.5 months of salary per year of work; the first 10k is the hardest, after that interest does visible work."}}]}</script></head><body><main>
+<div class="nav"><a href="/pennytools/">← pennytools</a>
+<a href="/pennytools/cost-per-use-calculator/">Cost Per Use Calculator</a>
+<a href="/pennytools/50-30-20-rule-calculator/">50/30/20 Budget Calculator</a>
+<a href="/pennytools/compound-interest-inflation-calculator/">Compound Interest Calculator</a>
+<a href="/pennytools/emergency-fund-calculator/">Emergency Fund Calculator</a>
+<a href="/pennytools/subscription-audit-calculator/">Subscription Audit</a></div>
+<h1>50/30/20 Budget Calculator (Instant Split)</h1><p>Enter your after-tax monthly income and get the classic budget split: 50 % needs, 30 % wants, 20 % savings & debt. Includes your weekly 'guilt-free' allowance so the budget doesn't feel like a prison.</p>
+<div class="card"><form id="f" onsubmit="return false"><label>Monthly income after tax (€)</label><input id="income" type="number" value="2500" inputmode="decimal"></form>
+<div class="result" id="out">—</div></div>
+<h2>Does 50/30/20 still work?</h2><p>As a starting point, yes — it's the most recommended budget frame for a reason: three buckets, zero spreadsheets. In high rent cities, 60/20/20 is the honest version. The number that matters is the savings rate, not the labels.</p><h2>Order of operations</h2><p>1. Employer/pension match. 2. High-interest debt (&gt;7 %). 3. One-month buffer. 4. Emergency fund. 5. Investing. The 20 % bucket flows down this ladder.</p>
+<h2>FAQ</h2><details><summary>Is 50/30/20 realistic on a low income?</summary><p>Needs often exceed 50 % at low incomes — that's structural, not a discipline problem. Use 60/20/20 and raise the frame when income rises, not your lifestyle.</p></details><details><summary>Does the 20 % include retirement contributions?</summary><p>Yes — money that goes to pension/401k/RIESTER automatically counts toward the 20 %. Check your payslip before you double-count.</p></details><details><summary>How fast will I see results?</summary><p>At 20 % savings rate you save roughly 2.5 months of salary per year of work; the first 10k is the hardest, after that interest does visible work.</p></details>
+<footer>pennytools — free, no signup, no cookie banner. Numbers are estimates, not
+financial advice. <a href="/pennytools/">all tools</a></footer>
+</main><script>
+var F=[["Monthly income after tax (\u20ac)", "income", "number", "2500"]],FORMULA=null,RSTR="function(i,f,out){var n=i.income*0.5,w=i.income*0.3,s=i.income*0.2;\nout.innerHTML='<table><tr><td>Needs (50 %)</td><td class=\"result\" style=\"font-size:1.2rem\">'+f(n)+' / month</td></tr>'\n+'<tr><td>Wants (30 %)</td><td class=\"result\" style=\"font-size:1.2rem;color:#58a6ff\">'+f(w)+' / month</td></tr>'\n+'<tr><td>Savings & debt (20 %)</td><td class=\"result\" style=\"font-size:1.2rem\">'+f(s)+' / month</td></tr>'\n+'<tr><td>Guilt-free weekly money</td><td class=\"result\" style=\"font-size:1.2rem;color:#d29922\">'+f(w/4.33)+'</td></tr></table>';}",ASTR=null;
+var f=function(n){return new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);};
+function calc(){try{var i={};F.forEach(function(x){i[x[1]]=parseFloat(document.getElementById(x[1]).value)||0;});
+var out=document.getElementById('out');
+if(RSTR){eval("("+RSTR+")")(i,f,out);}
+else{var v=new Function(F.map(function(x){return x[1];}).join(','),'return ('+FORMULA+');').apply(null,F.map(function(x){return i[x[1]];}));
+out.textContent=f(v)+' ';
+var x=document.getElementById('x');if(x&&ASTR)eval("("+ASTR+")")(v,f,x);}}catch(e){}}
+document.getElementById('f').addEventListener('input',calc);calc();
+</script></body></html>
